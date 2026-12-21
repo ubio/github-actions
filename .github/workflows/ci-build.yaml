@@ -54,6 +54,8 @@ jobs:
           fi
       - name: Build and Push image
         uses: docker/build-push-action@v2
+        env:
+          BUILDX_NO_DEFAULT_ATTESTATIONS: 1
         with:
           tags: ${{ steps.use_eu_registry.outputs.image }}:${{ env.TAG }},${{ steps.use_eu_registry.outputs.image }}:latest
           file: ${{ inputs.file }}
